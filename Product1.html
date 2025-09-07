@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <title>Document</title>
+
+    <style>
+#btn:hover {
+  animation-name: bounce;
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+#post:hover {
+  animation-name: flash;
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+#Recipes:hover {
+  animation-name: heartBeat;
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+#carts:hover {
+  animation-name: swing;
+  animation-duration: 1s;
+  animation-fill-mode: both;
+}
+</style>
+
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-info p-3">
+        <a href="" class="navbar-brand fs-3"><span class="text-warning"><i class="bi bi-minecart-loaded"></i></span> Products</a>
+    </nav>
+    <div>
+        <h2 class="fs-4 text-dark $font-family-Arial m-2">Home appliances are machines that assist with household tasks like cooking, cleaning, and food preservation. They can be broadly categorized into major appliances (like refrigerators and washing machines) and small appliances (like toasters and blenders). These appliances have significantly impacted modern life, saving time and effort on chores, and are considered essential in many households. </h2>
+    </div>
+    <button class="btn btn-danger rounded-pill p-2 m-2" id="btn">PRODUCTS</button> <button class="btn btn-warning rounded-pill p-2 m-2 " id="post">POSTS</button><button class="btn btn-secondary rounded-pill p-2 m-2 " id="Recipes">RECIPES</button> <button class="btn btn-info rounded-pill p-2 m-2" id="carts">CARTS</button> 
+    <div>
+        <div class="row" id="rows">
+            
+            
+        </div>
+    </div>
+
+    <script>
+
+    // This section is for loading products data
+
+        let btn=document.getElementById("btn");
+        let displaydata=document.getElementById("rows");
+        btn.addEventListener('click', loaddata);
+        function loaddata(){
+            let xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://dummyjson.com/products', true);
+            xhr.send();
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    let response = JSON.parse(xhr.responseText);
+                    let output = '';
+                    response.products.forEach((ele) => {
+                        output += ` <div class="col-3">
+                <div class="card m-3">
+                    <div class="card-header">
+                        <img src="${ele.images[0]}" alt="" class="img-fluid" style="height: 200px; width: 100%;">
+                    </div>
+                    <div class="card-body">
+                        <h4>Brand:${ele.brand}</h4>
+                        <h3 class=>Price <i class="bi bi-currency-dollar"></i> <span class="text-danger">${ele.price}</span></h3>
+                    </div>
+                </div>
+            </div>`;
+                    });
+                    displaydata.innerHTML = output;
+                } else {
+                    displaydata.innerHTML = '<div class="text-danger">Failed to load data.</div>';
+                }
+            };
+        }
+
+// This section is for loading posts data
+        let post = document.getElementById("post");
+        let display = document.getElementById("rows");
+        post.addEventListener('click', loadPosts);
+        function loadPosts() {
+            let xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://jsonplaceholder.typicode.com/posts', true);
+            xhr.send();
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    let response = JSON.parse(xhr.responseText);
+                     console.log(response);
+                    let output = '';
+                    response.forEach((ele) => {
+                        output += `<div class="col-4">
+                <div class="card m-3">
+                    <div class="card-header bg-primary text-white">
+                        <h5>${ele.title}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>${ele.body}</p>
+                    </div>
+                </div>
+            </div>`;
+                    });
+                    display.innerHTML = output;
+                } else {
+                    display.innerHTML = '<div class="text-danger">Failed to load posts.</div>';
+                }
+            };
+        }
+
+
+/*This section is for loading recipes data */
+
+        let Recipes = document.getElementById("Recipes");
+        let displayRecipes = document.getElementById("rows");
+        Recipes.addEventListener('click', loadRecipes);
+        function loadRecipes() {
+            let xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://jsonplaceholder.typicode.com/comments', true);
+            xhr.send();
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    let response = JSON.parse(xhr.responseText);
+                    console.log(response);
+                    let output = '';
+                    response.forEach((ele) => {
+                        output += `<div class="col-3">
+                <div class="card m-3">
+                    <div class="card-header">
+                        <img src="${ele.image}" alt="Not Found" class="img-fluid" style="height: 200px; width: 100%;">
+                    </div>
+                    <div class="card-body">
+                        <h4>Name:${ele.name}</h4>
+                        <h3 class=>MealType:<span class="text-danger">${ele.mealType}</span></h3>
+                    </div>
+                </div>
+            </div>`;
+                    });
+                    displayRecipes.innerHTML = output;
+                } else {
+                    displayRecipes.innerHTML = '<div class="text-danger">Failed to load recipes.</div>';
+                }
+            };
+        }
+/*This section is for loading carts data */
+
+        let carts = document.getElementById("carts");
+        let displayCarts = document.getElementById("rows");
+        carts.addEventListener('click', loadCarts);
+        function loadCarts() {
+            let xhr = new XMLHttpRequest();
+            xhr.open('GET', 'https://jsonplaceholder.typicode.com/users', true);
+            xhr.send();
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    let response = JSON.parse(xhr.responseText);
+                    console.log(response);
+                    let output = '';
+                    response.forEach((ele) => {
+                        output += `<div class="col-3">
+                <div class="card m-3">
+                    <div class="card-header bg-success text-white">
+                        <h5>${ele.name}</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Email: ${ele.email}</p>
+                        <p>Phone: ${ele.phone}</p>
+                    </div>
+                </div>
+            </div>`;
+                    });
+                    displayCarts.innerHTML = output;
+                } else {
+                    displayCarts.innerHTML = '<div class="text-danger">Failed to load carts.</div>';
+                }
+            };
+        }
+
+    </script>
+</body>
+</html>
